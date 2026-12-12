@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeBank — latency trading market floor</title>
+<meta name="description" content="TimeBank demo: bank patience, spend on urgency, borrow against future patience. In-browser simulation mirroring the Python core rules; simulated credits only.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loading" class="loading" role="status" aria-live="polite">
+  <p class="loading-title">TimeBank</p>
+  <p>Loading the market floor…</p>
+  <p class="muted">In-browser simulation mirroring the Python core rules; simulated credits only.</p>
+</div>
+
+<main id="app" class="app" hidden>
+  <header class="masthead">
+    <div>
+      <p class="kicker">Crazy Concepts slate 4 · GeltraxGT</p>
+      <h1>TimeBank</h1>
+      <p class="lede">Bank patience, spend on urgency, borrow against future patience —
+        with interest, credit limits, and defaults.</p>
+      <p class="sim-label"><strong>Simulation label:</strong> in-browser simulation mirroring the
+        Python core rules; simulated credits only. No real money, no real network,
+        no real service is allocated.</p>
+    </div>
+    <div class="tick-box" aria-live="polite">
+      <span class="tick-label">Tick</span>
+      <span id="tick-count" class="tick-count">0</span>
+      <span id="run-state" class="run-state">Paused</span>
+    </div>
+  </header>
+
+  <section class="controls card" aria-label="Market controls">
+    <div class="control-row">
+      <button id="btn-play" type="button" aria-pressed="false">Play</button>
+      <button id="btn-step" type="button">Step one tick</button>
+      <button id="btn-reset" type="button">Reset</button>
+      <fieldset class="view-toggle">
+        <legend>Floor view (same arrivals)</legend>
+        <label><input type="radio" name="view" value="timebank" checked> TimeBank</label>
+        <label><input type="radio" name="view" value="fifo"> FIFO</label>
+      </fieldset>
+    </div>
+    <div class="sliders">
+      <label>Interest rate
+        <input id="slider-interest" type="range" min="0" max="0.05" step="0.001" value="0.01">
+        <output id="out-interest" for="slider-interest">1.0% per tick</output>
+      </label>
+      <label>Patience rate
+        <input id="slider-patience" type="range" min="0" max="3" step="0.1" value="1">
+        <output id="out-patience" for="slider-patience">1.0 credits / waiting request / tick</output>
+      </label>
+      <label>Capacity
+        <input id="slider-capacity" type="range" min="1" max="6" step="1" value="3">
+        <output id="out-capacity" for="slider-capacity">3 slots / tick</output>
+      </label>
+    </div>
+    <p class="keys muted">Keyboard: <kbd>Space</kbd> play / pause · <kbd>.</kbd> or
+      <kbd>→</kbd> step one tick · <kbd>R</kbd> reset · <kbd>1</kbd> TimeBank view ·
+      <kbd>2</kbd> FIFO view. Sliders and buttons are reachable with <kbd>Tab</kbd>.</p>
+  </section>
+
+  <section class="counters" aria-label="Latency comparison on identical arrivals">
+    <article class="card counter" id="counter-timebank">
+      <h2>TimeBank</h2>
+      <p class="big"><span id="tb-mean">—</span> <span class="unit">ticks mean latency</span></p>
+      <p id="tb-detail" class="muted">0 completed · 0 queued</p>
+    </article>
+    <article class="card counter" id="counter-fifo">
+      <h2>FIFO (same arrivals)</h2>
+      <p class="big"><span id="fifo-mean">—</span> <span class="unit">ticks mean latency</span></p>
+      <p id="fifo-detail" class="muted">0 completed · 0 queued</p>
+    </article>
+    <article class="card counter">
+      <h2>Last clearing</h2>
+      <p class="big"><span id="clearing-price">—</span> <span class="unit">credits / slot</span></p>
+      <p id="clearing-detail" class="muted">No tick yet. Press Play or Step.</p>
+    </article>
+  </section>
+
+  <div class="layout">
+    <section class="card" aria-labelledby="accounts-h">
+      <h2 id="accounts-h">Client accounts</h2>
+      <p class="muted">Balance bars run from debt (left, toward the credit limit) to
+        saved patience (right). Status is written in words, not colour alone.
+        The bank is the counterparty to every payment; its balance keeps the
+        total conserved.</p>
+      <ul id="accounts" class="accounts"></ul>
+      <p id="bank-line" class="bank-line"></p>
+    </section>
+
+    <section class="card" aria-labelledby="queue-h">
+      <h2 id="queue-h">Request queue — <span id="queue-view-name">TimeBank</span></h2>
+      <p id="queue-note" class="muted">Sorted by effective bid, highest first.
+        Tie-break: earlier arrival, then request id.</p>
+      <ol id="queue" class="queue"></ol>
+      <p id="queue-empty" class="muted" hidden>Queue is empty this tick.</p>
+
+      <h3>Last tick, in words</h3>
+      <div id="last-tick" aria-live="polite">
+        <p class="muted">Nothing has cleared yet.</p>
+      </div>
+
+      <h3>Mean latency over time</h3>
+      <canvas id="latency-chart" width="520" height="140" role="img"
+        aria-label="Line chart of mean latency for TimeBank and FIFO. The exact values are in the counters above."></canvas>
+      <p class="legend"><span class="swatch swatch-tb" aria-hidden="true"></span> TimeBank mean latency
+        &nbsp; <span class="swatch swatch-fifo" aria-hidden="true"></span> FIFO mean latency (dashed)</p>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="log-h">
+    <h2 id="log-h">Market log</h2>
+    <p class="muted">Defaults are announced here in words: what was written down,
+      what the new limit is, and how long borrowing is frozen.</p>
+    <ol id="log" class="log" aria-live="polite"></ol>
+  </section>
+
+  <footer class="footer muted">
+    <p>Tick order, exactly as in CONTRACT.md: interest → default check →
+      bids / affordability cap → uniform-price clearing → service → patience.
+      Default bid is urgency, so waiting earns credits but does not by itself
+      raise a bid — see SPEC.md §9 for the honest starvation analysis.</p>
+    <p><a href="../SPEC.md">Read SPEC.md</a> · <a href="../CONTRACT.md">Read CONTRACT.md</a></p>
+  </footer>
+</main>
+<script src="timebank.js"></script>
+</body>
+</html>
