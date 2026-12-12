@@ -161,7 +161,7 @@ function marketTick(now, p) {
     var acct = state.accounts[c.id];
     if (acct.balance < -acct.credit_limit) {
       var oldLimit = acct.credit_limit;
-      var target = -oldLimit / 2;
+      var target = -oldLimit / 4;
       var writeoff = target - acct.balance;
       acct.balance = target;
       bank.balance -= writeoff;

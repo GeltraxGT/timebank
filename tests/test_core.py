@@ -98,26 +98,26 @@ class InterestAndDefaultTest(unittest.TestCase):
         before = m.total_balance()
         result = m.tick(10)
         self.assertEqual(result.defaults, ["a"])
-        # Written down to -100/2 = -50; bank absorbs 100; limit halved.
-        self.assertAlmostEqual(a.balance, -50.0)
+        # Written down to -100/4 = -25; bank absorbs 125; limit halved.
+        self.assertAlmostEqual(a.balance, -25.0)
         self.assertAlmostEqual(a.credit_limit, 50.0)
         self.assertEqual(a.frozen_until, 60)
         self.assertEqual(a.defaults, 1)
-        self.assertAlmostEqual(m.accounts["__bank__"].balance, -100.0)
-        self.assertAlmostEqual(m.ledger_totals()["writeoffs"], 100.0)
+        self.assertAlmostEqual(m.accounts["__bank__"].balance, -125.0)
+        self.assertAlmostEqual(m.ledger_totals()["writeoffs"], 125.0)
         self.assertAlmostEqual(m.total_balance(), before)
 
     def test_interest_can_trigger_default_same_tick(self):
         m = Market(capacity=1, interest_rate=0.01, freeze_ticks=5)
         a = m.add_account("a", balance=-100.0, credit_limit=100.0)
         result = m.tick(3)
-        # Interest: -100 -> -101 (< -100), default: -> -50, writeoff 51.
+        # Interest: -100 -> -101 (< -100), default: -> -25, writeoff 76.
         self.assertAlmostEqual(result.interest_paid["a"], 1.0)
         self.assertEqual(result.defaults, ["a"])
-        self.assertAlmostEqual(a.balance, -50.0)
+        self.assertAlmostEqual(a.balance, -25.0)
         self.assertAlmostEqual(a.credit_limit, 50.0)
         self.assertEqual(a.frozen_until, 8)
-        self.assertAlmostEqual(m.ledger_totals()["writeoffs"], 51.0)
+        self.assertAlmostEqual(m.ledger_totals()["writeoffs"], 76.0)
         self.assertAlmostEqual(m.total_balance(), -100.0)
 
     def test_exactly_at_limit_does_not_default(self):
@@ -133,9 +133,20 @@ class InterestAndDefaultTest(unittest.TestCase):
         a = m.add_account("a", balance=-10000.0, credit_limit=100.0)
         first = m.tick(0)
         self.assertEqual(first.defaults, ["a"])
-        self.assertAlmostEqual(a.balance, -50.0)  # == -new limit
+        self.assertAlmostEqual(a.balance, -25.0)  # == -new limit / 2
         second = m.tick(1)
         self.assertEqual(second.defaults, [])
+        self.assertEqual(a.defaults, 1)
+
+    def test_interest_alone_does_not_immediately_redefault(self):
+        # Regression: writing down to exactly the new limit let the next
+        # tick's interest re-trigger default every tick (739 default
+        # events from 4 accounts in the first benchmark run).
+        m = Market(capacity=1, interest_rate=0.02, freeze_ticks=50)
+        a = m.add_account("a", balance=-150.0, credit_limit=100.0)
+        self.assertEqual(m.tick(0).defaults, ["a"])
+        for t in range(1, 20):
+            self.assertEqual(m.tick(t).defaults, [], msg=f"tick {t}")
         self.assertEqual(a.defaults, 1)
 
 
@@ -353,10 +364,10 @@ class AffordabilityTest(unittest.TestCase):
         m.submit(req("ra", "a", bid=10.0))
         result = m.tick(0)
         self.assertEqual(result.defaults, ["a"])
-        # After restructuring balance -50, frozen: affordability 0.
+        # After restructuring balance -25, frozen: affordability 0.
         self.assertEqual(result.allocations, ["ra"])
         self.assertAlmostEqual(result.payments["ra"], 0.0)
-        self.assertAlmostEqual(a.balance, -50.0)
+        self.assertAlmostEqual(a.balance, -25.0)
 
 
 class PatienceAndServiceTest(unittest.TestCase):

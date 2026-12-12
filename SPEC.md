@@ -376,11 +376,14 @@ immediately, in the same tick, by the default check.
 After interest, if `balance < -credit_limit`, the account defaults,
 exactly once per tick at most:
 
-1. **Write-down.** The balance is written up to `-credit_limit / 2`.
+1. **Write-down.** The balance is written up to `-credit_limit / 4`.
    The bank absorbs the difference; the amount is recorded in the
-   ledger as a writeoff. The debtor is not forgiven to zero — half
-   the (pre-halving) limit of debt remains, so default is relief,
-   not a clean slate.
+   ledger as a writeoff. The debtor is not forgiven to zero — a
+   quarter of the (pre-halving) limit of debt remains, so default is
+   relief, not a clean slate. The quarter (not half) matters: writing
+   down to exactly the new limit would let the next tick's interest
+   charge re-trigger default immediately, forever — measured in the
+   first benchmark run (739 default events from 4 accounts) and fixed.
 2. **Limit cut.** `credit_limit` is halved. Repeated defaults shrink
    the limit geometrically toward zero; a serial defaulter's
    borrowing capacity decays to nothing.
@@ -391,12 +394,12 @@ exactly once per tick at most:
 4. **Record.** `defaults` increments. The client id appears in the
    tick's `TickResult.defaults`.
 
-After restructuring the account is at `-credit_limit_old / 2` with a
-new limit of `credit_limit_old / 2` — i.e., exactly at its new limit,
-with zero borrowing headroom even before the freeze is considered.
-It must earn patience (by waiting) to spend again. Default thus
-converts an over-borrower into a forced waiter, which is the
-mechanism working as intended.
+After restructuring the account is at `-credit_limit_old / 4` with a
+new limit of `credit_limit_old / 2` — half its new limit in debt,
+with headroom so interest alone cannot instantly re-trigger default.
+While frozen it must still earn patience (by waiting) to spend again.
+Default thus converts an over-borrower into a forced waiter, which
+is the mechanism working as intended.
 
 ### 7.3 What default is not
 
@@ -636,7 +639,7 @@ under a fresh identity with a fresh full credit limit.
 (Section 7.2), and a new identity resets `defaults`, the halved
 limit, and the freeze all at once.
 
-**Mitigations.** Inside the market: the write-down leaves half-limit
+**Mitigations.** Inside the market: the write-down leaves quarter-limit
 debt, the limit halves each default, and the freeze forces a
 patience-earning period, so same-identity repetition decays
 geometrically. Against fresh identities there is no in-market
