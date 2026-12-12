@@ -200,7 +200,10 @@ class Market:
             if account.client_id == self.BANK_ID:
                 continue
             if account.balance < -account.credit_limit:
-                target = -account.credit_limit / 2.0
+                # Write down to a quarter of the old limit (= half the new
+                # limit after halving) so interest alone does not instantly
+                # re-trigger default next tick.
+                target = -account.credit_limit / 4.0
                 writeoff = target - account.balance  # > 0; bank absorbs it
                 account.balance = target
                 bank.balance -= writeoff

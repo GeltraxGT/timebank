@@ -63,7 +63,9 @@ class Market:
 1. **Interest**: for each account with `balance < 0`, charge
    `abs(balance) * interest_rate`, paid to the bank account.
 2. **Default check**: if `balance < -credit_limit` after interest, the
-   account defaults: debt is written down to `-credit_limit / 2` (bank
+   account defaults: debt is written down to `-credit_limit / 4` — half
+   the new limit after halving, so interest alone does not instantly
+   re-trigger default (bank
    absorbs the writeoff, recorded in ledger), `credit_limit` is halved,
    `frozen_until = now + freeze_ticks`, `defaults += 1`. At most one
    default per account per tick.

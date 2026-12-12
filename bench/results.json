@@ -1,0 +1,588 @@
+{
+  "capacity": 4,
+  "generated_by": "bench/benchmark.py running timebank.core.Market",
+  "market_kwargs": {
+    "freeze_ticks": 50,
+    "interest_rate": 0.02,
+    "min_price": 0.0,
+    "patience_rate": 1.0
+  },
+  "notes": [
+    "Simulated credits only; no real money, no real network.",
+    "All strategies run on the identical seeded arrival trace.",
+    "Latency = completion tick - arrival tick, completed requests only.",
+    "Sybil gamer: no transfers in the core API, so each gamer identity farms and spends its own credits; honest client has equal aggregate rates and credit. gaming_advantage_ratio > 1 means gamer spend requests were faster than honest spend requests."
+  ],
+  "scenarios": {
+    "bursty": {
+      "arrival_rate_per_tick": 2.598333333333333,
+      "duration_ticks": 600,
+      "load_vs_capacity": 0.6495833333333333,
+      "strategies": {
+        "fifo": {
+          "capacity": 4,
+          "clients_with_completions": 18,
+          "completed": 1559,
+          "jain_fairness": 0.7463428658303387,
+          "latency_mean": 3.1321359846055166,
+          "latency_p50": 0,
+          "latency_p95": 11,
+          "latency_p99": 13,
+          "max_wait": 13,
+          "per_class": {
+            "normal": {
+              "count": 485,
+              "max": 13,
+              "mean": 5.797938144329897,
+              "p50": 6,
+              "p95": 12,
+              "p99": 13
+            },
+            "patient": {
+              "count": 780,
+              "max": 13,
+              "mean": 1.9923076923076923,
+              "p50": 0,
+              "p95": 10,
+              "p99": 11
+            },
+            "urgent": {
+              "count": 294,
+              "max": 11,
+              "mean": 1.7585034013605443,
+              "p50": 0,
+              "p95": 10,
+              "p99": 11
+            }
+          },
+          "submitted": 1559,
+          "ticks_run": 600,
+          "utilisation": 0.6495833333333333
+        },
+        "priority": {
+          "capacity": 4,
+          "clients_with_completions": 18,
+          "completed": 1559,
+          "jain_fairness": 0.7616560760447367,
+          "latency_mean": 3.1321359846055166,
+          "latency_p50": 0,
+          "latency_p95": 17,
+          "latency_p99": 23,
+          "max_wait": 24,
+          "per_class": {
+            "normal": {
+              "count": 485,
+              "max": 10,
+              "mean": 3.5855670103092785,
+              "p50": 4,
+              "p95": 8,
+              "p99": 9
+            },
+            "patient": {
+              "count": 780,
+              "max": 24,
+              "mean": 4.030769230769231,
+              "p50": 0,
+              "p95": 20,
+              "p99": 23
+            },
+            "urgent": {
+              "count": 294,
+              "max": 0,
+              "mean": 0.0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          },
+          "submitted": 1559,
+          "ticks_run": 600,
+          "utilisation": 0.6495833333333333
+        },
+        "timebank": {
+          "accounts_defaulted": 6,
+          "capacity": 4,
+          "clients_with_completions": 18,
+          "completed": 1559,
+          "credit_concentration_top_decile": 0.27187223213148376,
+          "default_rate": 0.3333333333333333,
+          "defaults_total": 33,
+          "interest_paid": 842.4513013914842,
+          "jain_fairness": 0.8723776698698466,
+          "latency_mean": 3.13277742142399,
+          "latency_p50": 0,
+          "latency_p95": 17,
+          "latency_p99": 22,
+          "max_clearing_price": 10.0,
+          "max_wait": 24,
+          "mean_clearing_price": 1.1535202567450014,
+          "mean_final_balance": 160.86752443225956,
+          "mean_final_debt": 2.370070315144478,
+          "patience_issued": 4884.0,
+          "payments": 1904.906848610953,
+          "per_class": {
+            "normal": {
+              "count": 485,
+              "max": 10,
+              "mean": 3.1525773195876288,
+              "p50": 3,
+              "p95": 8,
+              "p99": 9
+            },
+            "patient": {
+              "count": 780,
+              "max": 24,
+              "mean": 3.8794871794871795,
+              "p50": 0,
+              "p95": 20,
+              "p99": 23
+            },
+            "urgent": {
+              "count": 294,
+              "max": 23,
+              "mean": 1.119047619047619,
+              "p50": 0,
+              "p95": 8,
+              "p99": 20
+            }
+          },
+          "submitted": 1559,
+          "ticks_run": 600,
+          "utilisation": 0.6495833333333333,
+          "writeoffs": 758.9735897831105
+        }
+      },
+      "submitted": 1559
+    },
+    "gaming": {
+      "arrival_rate_per_tick": 4.185,
+      "duration_ticks": 600,
+      "load_vs_capacity": 1.04625,
+      "strategies": {
+        "fifo": {
+          "capacity": 4,
+          "clients_with_completions": 27,
+          "completed": 2511,
+          "gamer_spend_mean_latency": 15.923076923076923,
+          "gaming_advantage_ratio": 0.9740980573543015,
+          "honest_spend_mean_latency": 15.51063829787234,
+          "jain_fairness": 0.9973464754560896,
+          "latency_mean": 16.230187176423737,
+          "latency_p50": 18,
+          "latency_p95": 26,
+          "latency_p99": 28,
+          "max_wait": 29,
+          "per_class": {
+            "normal": {
+              "count": 370,
+              "max": 29,
+              "mean": 15.759459459459459,
+              "p50": 18,
+              "p95": 26,
+              "p99": 29
+            },
+            "patient": {
+              "count": 1704,
+              "max": 29,
+              "mean": 16.309272300469484,
+              "p50": 18,
+              "p95": 26,
+              "p99": 28
+            },
+            "urgent": {
+              "count": 437,
+              "max": 29,
+              "mean": 16.320366132723112,
+              "p50": 18,
+              "p95": 26,
+              "p99": 27
+            }
+          },
+          "submitted": 2511,
+          "ticks_run": 629,
+          "utilisation": 0.9980127186009539
+        },
+        "priority": {
+          "capacity": 4,
+          "clients_with_completions": 27,
+          "completed": 2511,
+          "gamer_spend_mean_latency": 0.0,
+          "gaming_advantage_ratio": 1.0,
+          "honest_spend_mean_latency": 0.0,
+          "jain_fairness": 0.69946542458618,
+          "latency_mean": 16.230187176423737,
+          "latency_p50": 16,
+          "latency_p95": 36,
+          "latency_p99": 37,
+          "max_wait": 39,
+          "per_class": {
+            "normal": {
+              "count": 370,
+              "max": 1,
+              "mean": 0.010810810810810811,
+              "p50": 0,
+              "p95": 0,
+              "p99": 1
+            },
+            "patient": {
+              "count": 1704,
+              "max": 39,
+              "mean": 23.914319248826292,
+              "p50": 27,
+              "p95": 36,
+              "p99": 38
+            },
+            "urgent": {
+              "count": 437,
+              "max": 0,
+              "mean": 0.0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          },
+          "submitted": 2511,
+          "ticks_run": 629,
+          "utilisation": 0.9980127186009539
+        },
+        "timebank": {
+          "accounts_defaulted": 13,
+          "capacity": 4,
+          "clients_with_completions": 27,
+          "completed": 2511,
+          "credit_concentration_top_decile": 0.6272428254670442,
+          "default_rate": 0.48148148148148145,
+          "defaults_total": 30,
+          "gamer_spend_mean_latency": 0.0,
+          "gaming_advantage_ratio": 1.0,
+          "honest_spend_mean_latency": 0.0,
+          "interest_paid": 1924.94370135887,
+          "jain_fairness": 0.42381849326883814,
+          "latency_mean": 16.230187176423737,
+          "latency_p50": 0,
+          "latency_p95": 74,
+          "latency_p99": 93,
+          "max_clearing_price": 4.0,
+          "max_wait": 102,
+          "mean_clearing_price": 0.41867845316732333,
+          "mean_final_balance": 1459.0575113659866,
+          "mean_final_debt": 0.9216394874961674,
+          "patience_issued": 40754.0,
+          "payments": 890.2180630880558,
+          "per_class": {
+            "normal": {
+              "count": 370,
+              "max": 23,
+              "mean": 0.827027027027027,
+              "p50": 0,
+              "p95": 7,
+              "p99": 13
+            },
+            "patient": {
+              "count": 1704,
+              "max": 102,
+              "mean": 23.531690140845072,
+              "p50": 1,
+              "p95": 78,
+              "p99": 94
+            },
+            "urgent": {
+              "count": 437,
+              "max": 30,
+              "mean": 0.8009153318077803,
+              "p50": 0,
+              "p95": 6,
+              "p99": 17
+            }
+          },
+          "submitted": 2511,
+          "ticks_run": 629,
+          "utilisation": 0.9980127186009539,
+          "writeoffs": 1455.7145713286611
+        }
+      },
+      "submitted": 2511
+    },
+    "overload": {
+      "arrival_rate_per_tick": 5.6075,
+      "duration_ticks": 400,
+      "load_vs_capacity": 1.401875,
+      "strategies": {
+        "fifo": {
+          "capacity": 4,
+          "clients_with_completions": 22,
+          "completed": 2243,
+          "jain_fairness": 0.9979414491224974,
+          "latency_mean": 79.64021399910834,
+          "latency_p50": 81,
+          "latency_p95": 152,
+          "latency_p99": 158,
+          "max_wait": 161,
+          "per_class": {
+            "normal": {
+              "count": 0,
+              "max": null,
+              "mean": null,
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "patient": {
+              "count": 1366,
+              "max": 161,
+              "mean": 79.86163982430453,
+              "p50": 81,
+              "p95": 152,
+              "p99": 158
+            },
+            "urgent": {
+              "count": 877,
+              "max": 161,
+              "mean": 79.29532497149373,
+              "p50": 81,
+              "p95": 154,
+              "p99": 158
+            }
+          },
+          "submitted": 2243,
+          "ticks_run": 561,
+          "utilisation": 0.999554367201426
+        },
+        "priority": {
+          "capacity": 4,
+          "clients_with_completions": 22,
+          "completed": 2243,
+          "jain_fairness": 0.6349590200950828,
+          "latency_mean": 79.64021399910834,
+          "latency_p50": 63,
+          "latency_p95": 185,
+          "latency_p99": 189,
+          "max_wait": 192,
+          "per_class": {
+            "normal": {
+              "count": 0,
+              "max": null,
+              "mean": null,
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "patient": {
+              "count": 1366,
+              "max": 192,
+              "mean": 130.75549048316253,
+              "p50": 164,
+              "p95": 187,
+              "p99": 190
+            },
+            "urgent": {
+              "count": 877,
+              "max": 1,
+              "mean": 0.02394526795895097,
+              "p50": 0,
+              "p95": 0,
+              "p99": 1
+            }
+          },
+          "submitted": 2243,
+          "ticks_run": 561,
+          "utilisation": 0.999554367201426
+        },
+        "timebank": {
+          "accounts_defaulted": 8,
+          "capacity": 4,
+          "clients_with_completions": 22,
+          "completed": 2243,
+          "credit_concentration_top_decile": 0.33583431918672835,
+          "default_rate": 0.36363636363636365,
+          "defaults_total": 39,
+          "interest_paid": 810.2368859651639,
+          "jain_fairness": 0.4607668993901567,
+          "latency_mean": 79.64021399910834,
+          "latency_p50": 48,
+          "latency_p95": 322,
+          "latency_p99": 475,
+          "max_clearing_price": 10.0,
+          "max_wait": 503,
+          "mean_clearing_price": 0.8179129735458749,
+          "mean_final_balance": 8053.62748487546,
+          "mean_final_debt": 0.13799915817019548,
+          "patience_issued": 178633.0,
+          "payments": 1563.4987106309225,
+          "per_class": {
+            "normal": {
+              "count": 0,
+              "max": null,
+              "mean": null,
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "patient": {
+              "count": 1366,
+              "max": 503,
+              "mean": 130.18887262079062,
+              "p50": 115,
+              "p95": 402,
+              "p99": 488
+            },
+            "urgent": {
+              "count": 877,
+              "max": 28,
+              "mean": 0.9064994298745724,
+              "p50": 0,
+              "p95": 5,
+              "p99": 10
+            }
+          },
+          "submitted": 2243,
+          "ticks_run": 561,
+          "utilisation": 0.999554367201426,
+          "writeoffs": 920.540263856057
+        }
+      },
+      "submitted": 2243
+    },
+    "steady": {
+      "arrival_rate_per_tick": 3.618333333333333,
+      "duration_ticks": 600,
+      "load_vs_capacity": 0.9045833333333333,
+      "strategies": {
+        "fifo": {
+          "capacity": 4,
+          "clients_with_completions": 20,
+          "completed": 2171,
+          "jain_fairness": 0.8936406730767483,
+          "latency_mean": 0.8724090280976509,
+          "latency_p50": 1,
+          "latency_p95": 3,
+          "latency_p99": 4,
+          "max_wait": 5,
+          "per_class": {
+            "normal": {
+              "count": 338,
+              "max": 5,
+              "mean": 1.180473372781065,
+              "p50": 1,
+              "p95": 3,
+              "p99": 4
+            },
+            "patient": {
+              "count": 1391,
+              "max": 4,
+              "mean": 0.899352983465133,
+              "p50": 1,
+              "p95": 3,
+              "p99": 4
+            },
+            "urgent": {
+              "count": 442,
+              "max": 4,
+              "mean": 0.5520361990950227,
+              "p50": 0,
+              "p95": 2,
+              "p99": 3
+            }
+          },
+          "submitted": 2171,
+          "ticks_run": 601,
+          "utilisation": 0.9030782029950083
+        },
+        "priority": {
+          "capacity": 4,
+          "clients_with_completions": 20,
+          "completed": 2171,
+          "jain_fairness": 0.5762016920833063,
+          "latency_mean": 0.8724090280976509,
+          "latency_p50": 0,
+          "latency_p95": 4,
+          "latency_p99": 5,
+          "max_wait": 6,
+          "per_class": {
+            "normal": {
+              "count": 338,
+              "max": 1,
+              "mean": 0.005917159763313609,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "patient": {
+              "count": 1391,
+              "max": 6,
+              "mean": 1.3601725377426312,
+              "p50": 1,
+              "p95": 4,
+              "p99": 5
+            },
+            "urgent": {
+              "count": 442,
+              "max": 0,
+              "mean": 0.0,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          },
+          "submitted": 2171,
+          "ticks_run": 601,
+          "utilisation": 0.9030782029950083
+        },
+        "timebank": {
+          "accounts_defaulted": 13,
+          "capacity": 4,
+          "clients_with_completions": 20,
+          "completed": 2171,
+          "credit_concentration_top_decile": 0.5484379745488763,
+          "default_rate": 0.65,
+          "defaults_total": 55,
+          "interest_paid": 2064.1018450417755,
+          "jain_fairness": 0.4635164888988173,
+          "latency_mean": 0.8724090280976509,
+          "latency_p50": 0,
+          "latency_p95": 5,
+          "latency_p99": 12,
+          "max_clearing_price": 10.0,
+          "max_wait": 19,
+          "mean_clearing_price": 0.4207465417220802,
+          "mean_final_balance": 46.84542176904577,
+          "mean_final_debt": 2.2252479963070346,
+          "patience_issued": 1894.0,
+          "payments": 709.769743072349,
+          "per_class": {
+            "normal": {
+              "count": 338,
+              "max": 10,
+              "mean": 0.5769230769230769,
+              "p50": 0,
+              "p95": 3,
+              "p99": 7
+            },
+            "patient": {
+              "count": 1391,
+              "max": 19,
+              "mean": 1.0589503953989936,
+              "p50": 0,
+              "p95": 6,
+              "p99": 14
+            },
+            "urgent": {
+              "count": 442,
+              "max": 10,
+              "mean": 0.5113122171945701,
+              "p50": 0,
+              "p95": 3,
+              "p99": 6
+            }
+          },
+          "submitted": 2171,
+          "ticks_run": 601,
+          "utilisation": 0.9030782029950083,
+          "writeoffs": 1816.780023495041
+        }
+      },
+      "submitted": 2171
+    }
+  },
+  "seed": 42
+}
